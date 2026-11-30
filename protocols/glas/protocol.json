@@ -1,0 +1,70 @@
+{
+  "name": "glas165_nested5_v1",
+  "dataset": "glas",
+  "dataset_version": "glas165-instance-to-binary",
+  "validation_design": "outer_5fold_test_with_inner_20pct_validation",
+  "design": "nested",
+  "test_coverage": "every_image_once",
+  "analysis_unit": "image; patient and center metadata unavailable",
+  "sample_count": 165,
+  "group_count": 165,
+  "duplicate_group_count": 0,
+  "split_unit": "duplicate group of byte-identical images",
+  "outer_seed": 5017,
+  "inner_seeds": [
+    15017,
+    15018,
+    15019,
+    15020,
+    15021
+  ],
+  "role_counts": {
+    "train": [
+      105,
+      105,
+      105,
+      105,
+      105
+    ],
+    "inner_val": [
+      27,
+      27,
+      27,
+      27,
+      27
+    ],
+    "outer_test": [
+      33,
+      33,
+      33,
+      33,
+      33
+    ]
+  },
+  "sklearn_version": "1.6.1",
+  "dataset_manifest_sha256": "033c725fb65d04f724218c10d67ed7813ffdc171f6a71230bfe20684fe592d9e",
+  "split_sha256": {
+    "fold0_split.csv": "1636779d5bb5e247ad331c3a790468d87d634e36cbafb8b357d0f5252ffcee70",
+    "fold1_split.csv": "fa2e45f25774bfad21d304b9c4dd0b2426b2660642769356ec59055705937ac6",
+    "fold2_split.csv": "d52fd5dc38d7879a367a21ee96ab234abd847abecf4deeee3702924aa50dd5f3",
+    "fold3_split.csv": "49f221859a1f699ae4e2f6d7087057efee57db47875af34aad36e28a161219b6",
+    "fold4_split.csv": "e887a67cfb6a14b97fcf9b2ef05dd27f704b4e019949da5f0fcac5065e5295d5"
+  },
+  "selection_rule": "maximum inner validation IoU; first epoch wins exact ties",
+  "outer_test_rule": "evaluate once after training using the selected checkpoint",
+  "threshold": 0.5,
+  "data_layout": {
+    "image_subdir": "glas/images",
+    "mask_subdir": "glas/masks",
+    "img_ext": ".png",
+    "mask_ext": ".png"
+  },
+  "label_rule": {
+    "primary_mask_only": true,
+    "additional_masks_present": 0,
+    "mask_normalisation": "data.dataset.Dataset: value/255; instance IDs 1..K become binary because max<1 after /255, then mask[mask>0]=1",
+    "notes": "Standard GlaS gland masks are instance-labelled (integer IDs). Under the existing Dataset rule they collapse to a binary gland vs background map. This matches binary segmentation evaluation; it is not multi-instance gland ID prediction. Count is 165 images."
+  },
+  "original_dataset_manifest_sha256": "97edde6449cc9274930a467254724e1f72741a387aa9dead14b0de37551f22ba",
+  "public_snapshot_note": "Only image_path/mask_path are made relative to the user-supplied data root. IDs, image/mask hashes, fold assignments, counts and evaluation rules are preserved."
+}

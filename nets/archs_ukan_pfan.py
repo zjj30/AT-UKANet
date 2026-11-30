@@ -1,16 +1,5 @@
-"""
-AT-UKanNet: UKAN + ATConv + 并行 CASA 注意力 整体架构
-
-最终采用的主模型为 **AT-UKanNet**：
-- 主干：UKAN
-- 卷积增强：ATConv 替换部分编码器/解码器卷积层（+1）
-- 注意力：并行 CASA（Channel & Spatial Attention，并行通道/空间注意力模块，基于并行 CBAM 实现）（+2）
-- 结构：可选的解码端混合架构（+3）
-- 损失：可选的 PFAN 风格边界保持损失 Edge Preservation Loss（+4，在 train 模块中实现，默认关闭，仅保留为对比实验）
-
-说明：
-- 原 PFAN 注意力模块作为历史尝试保留在 `pfan_attention.py` 中，但不再作为默认方案。
-- 推荐配置：use_atconv=True, use_attention=True, attention_variant='parallel'（并行 CASA）。
+"""U-KAN/ATConv building blocks. The released S_STATIC factory disables PCSA.
+Historical attention classes are retained for ablations only.
 """
 import torch
 from torch import nn
@@ -29,9 +18,6 @@ current_dir = os.path.dirname(os.path.abspath(__file__))
 if current_dir not in sys.path:
     sys.path.append(current_dir)
 
-import timm
-from timm.models.layers import DropPath, to_2tuple, trunc_normal_
-
 from kan import KANLinear, KAN
 from ATConv import ATConv2d
 from pfan_attention import ChannelWiseAttention, SpatialAttention, PFANAttentionBlock, CBAMBlock
@@ -39,6 +25,31 @@ from attention_variants import create_attention_block
 
 __all__ = ['AT_UKanNet', 'UKAN_PFAN', 'D_ConvLayer', 'ConvLayer', 'ATConvLayer',
            'PatchEmbed', 'DW_bn_relu', 'DWConv', 'KANBlock', 'KANLayer']
+
+
+def to_2tuple(value):
+    """Convert a scalar to the two-value tuple expected by PatchEmbed."""
+    return value if isinstance(value, tuple) else (value, value)
+
+
+trunc_normal_ = nn.init.trunc_normal_
+
+
+class DropPath(nn.Module):
+    """Per-sample stochastic depth, equivalent to timm's DropPath."""
+    def __init__(self, drop_prob=0.0):
+        super().__init__()
+        self.drop_prob = float(drop_prob)
+
+    def forward(self, x):
+        if self.drop_prob == 0.0 or not self.training:
+            return x
+        keep_prob = 1.0 - self.drop_prob
+        shape = (x.shape[0],) + (1,) * (x.ndim - 1)
+        random_tensor = x.new_empty(shape).bernoulli_(keep_prob)
+        if keep_prob > 0.0:
+            random_tensor.div_(keep_prob)
+        return x * random_tensor
 
 
 class KANLayer(nn.Module):
@@ -250,11 +261,42 @@ class ATConvLayer(nn.Module):
     1. ATConv2d的forward只接受一个参数(x)
     2. 将BN和activation设置为外部控制
     3. 保留epoch和hw_range参数用于将来可能的扩展
+    4. context_mode='hybrid' 启用局部+全局上下文（模型搜索 VB/VAB）
+    5. hybrid_beta=True 时 local 分支乘可学习 β（初值 0，VB-stable）
+    6. hybrid_layers='second' 时仅第二层 ATConv 用 hybrid，第一层保持 global
     """
-    def __init__(self, in_ch, out_ch, epoch=0, hw_range=[3, 7]):
+    def __init__(self, in_ch, out_ch, epoch=0, hw_range=[3, 7], context_mode='global',
+                 hybrid_beta=False, hybrid_layers='both', hybrid_dilation=1,
+                 hybrid_rates=None, axial_bins=0, static_skip=False):
         super(ATConvLayer, self).__init__()
         self.epoch = epoch
         self.hw_range = hw_range
+        self.context_mode = context_mode
+        self.hybrid_beta = hybrid_beta
+        self.hybrid_layers = hybrid_layers
+        self.hybrid_dilation = hybrid_dilation
+        self.hybrid_rates = hybrid_rates
+        self.axial_bins = int(axial_bins)
+        self.static_skip = bool(static_skip)
+        self.last_ctx_vec = None
+
+        if hybrid_layers not in ('both', 'second', 'first'):
+            raise ValueError(f'hybrid_layers must be both/second/first, got {hybrid_layers!r}')
+
+        def _mode_for(layer_idx: int):
+            if context_mode != 'hybrid':
+                return 'global', False, 1, None, 0
+            use = (
+                hybrid_layers == 'both'
+                or (hybrid_layers == 'first' and layer_idx == 1)
+                or (hybrid_layers == 'second' and layer_idx == 2)
+            )
+            if use:
+                return 'hybrid', hybrid_beta, hybrid_dilation, hybrid_rates, self.axial_bins
+            return 'global', False, 1, None, 0
+
+        mode1, beta1, dil1, rates1, ax1 = _mode_for(1)
+        mode2, beta2, dil2, rates2, ax2 = _mode_for(2)
 
         # ✅ 使用ATConv替换第一个卷积，禁用内部BN和activation
         self.atconv1 = ATConv2d(
@@ -264,7 +306,13 @@ class ATConvLayer(nn.Module):
             stride=1,
             bias=True,
             use_bn=False,      # 在外部使用BN
-            activation=None    # 在外部使用ReLU
+            activation=None,   # 在外部使用ReLU
+            context_mode=mode1,
+            hybrid_beta=beta1,
+            hybrid_dilation=dil1,
+            hybrid_rates=rates1,
+            axial_bins=ax1,
+            static_skip=self.static_skip,
         )
         self.bn1 = nn.BatchNorm2d(out_ch)
         self.relu1 = nn.ReLU(inplace=True)
@@ -277,7 +325,13 @@ class ATConvLayer(nn.Module):
             stride=1,
             bias=True,
             use_bn=False,
-            activation=None
+            activation=None,
+            context_mode=mode2,
+            hybrid_beta=beta2,
+            hybrid_dilation=dil2,
+            hybrid_rates=rates2,
+            axial_bins=ax2,
+            static_skip=self.static_skip,
         )
         self.bn2 = nn.BatchNorm2d(out_ch)
         self.relu2 = nn.ReLU(inplace=True)
@@ -291,8 +345,12 @@ class ATConvLayer(nn.Module):
         x = self.atconv2(x)
         x = self.bn2(x)
         x = self.relu2(x)
-
+        # Prefer the second ATConv's context (same channel width as the block output).
+        self.last_ctx_vec = self.atconv2.last_ctx_vec
         return x
+
+    def get_last_context(self):
+        return self.last_ctx_vec
 
     def update_epoch(self, epoch):
         """更新epoch参数（保留接口用于将来扩展）"""
@@ -437,7 +495,7 @@ class AT_UKanNet(nn.Module):
                     stage4_channels=embed_dims[1],      # Stage4: 320 channels
                     reduction=16
                 )
-                print(f"✓ Using Multi-Scale CBAM: Stage4({embed_dims[1]}) + Bottleneck({embed_dims[2]})")
+                print(f"Using Multi-Scale CBAM: Stage4({embed_dims[1]}) + Bottleneck({embed_dims[2]})")
                 print(f"  - Variant: {attention_variant}")
             else:
                 # 其他变体：只在 Bottleneck 使用注意力
@@ -453,7 +511,7 @@ class AT_UKanNet(nn.Module):
                 embed_dims[2],  # 512 channels
                         reduction=16
             )
-                print(f"✓ Using {attention_variant.upper()} attention at Bottleneck ({embed_dims[2]} channels)")
+                print(f"Using {attention_variant.upper()} attention at Bottleneck ({embed_dims[2]} channels)")
                 print(f"  - Variant: {attention_variant}, Reduction: 16")
         
         # ✅ 解码器层 - 支持灵活配置
@@ -481,7 +539,7 @@ class AT_UKanNet(nn.Module):
         
         # +3: 方案A中不使用decoder注意力（可在后续实验中启用）
         if use_hybrid_arch:
-            print("⚠ Note: use_hybrid_arch is enabled but not used in Plan A")
+            print("Warning: use_hybrid_arch is enabled but not used in Plan A")
             print("  Plan A focuses on Bottleneck CA only for minimal improvement")
         
         self.final = nn.Conv2d(embed_dims[0]//8, num_classes, kernel_size=1)
@@ -666,4 +724,3 @@ class AT_UKanNet(nn.Module):
 # 兼容旧代码的别名：UKAN_PFAN -> AT_UKanNet
 # 这样不会破坏已有脚本/配置，但推荐在新代码中直接使用 AT_UKanNet 名称。
 UKAN_PFAN = AT_UKanNet
-

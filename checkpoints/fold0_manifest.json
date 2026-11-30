@@ -1,0 +1,121 @@
+{
+  "release_scope": "Six public datasets; fixed fold0 only; S_STATIC, PCSA disabled.",
+  "limitation": "Demonstration/use checkpoints. These six files cannot reproduce five-fold means or standard deviations.",
+  "selection": "fold0 fixed for every dataset; no selection by outer-test performance",
+  "checkpoints": [
+    {
+      "dataset": "busi",
+      "config_id": "S_STATIC",
+      "fold": 0,
+      "file": "weights/busi/fold0.pth",
+      "bytes": 265109582,
+      "sha256": "941d3c02d6d878636c343c1d69fbf08d539a1acaae2f92b432545bf4ba1fc8f0",
+      "original_manifest_sha256": "51d66931495976f8c36824532d1f0a53431ad5c410840d17e8ab7c7a8f1c1a5c",
+      "fold_seed": 2981,
+      "best_epoch_zero_based": 269,
+      "selection_rule": "Maximum inner-validation IoU; first epoch wins exact ties",
+      "outer_test": {
+        "iou": 0.73014887544669,
+        "dice": 0.8087193500864756,
+        "n": 130
+      },
+      "training_gpu": "NVIDIA GeForce RTX 5090",
+      "training_completed_at": "2026-09-21T11:28:45+0800"
+    },
+    {
+      "dataset": "cvc",
+      "config_id": "S_STATIC",
+      "fold": 0,
+      "file": "weights/cvc/fold0.pth",
+      "bytes": 265109582,
+      "sha256": "7111924ba7c96cc11d4c37dda2714ff64952fab21f26012a7ba12c389ae27f1a",
+      "original_manifest_sha256": "d9789ab5daf182809121ee256bbde7298e1c37ab9cc5e071452710c803417088",
+      "fold_seed": 1187,
+      "best_epoch_zero_based": 372,
+      "selection_rule": "Maximum inner-validation IoU; first epoch wins exact ties",
+      "outer_test": {
+        "iou": 0.8423760024555343,
+        "dice": 0.9016148976358545,
+        "n": 123
+      },
+      "training_gpu": "NVIDIA GeForce RTX 5090",
+      "training_completed_at": "2026-09-21T10:44:04+0800"
+    },
+    {
+      "dataset": "glas",
+      "config_id": "S_STATIC",
+      "fold": 0,
+      "file": "weights/glas/fold0.pth",
+      "bytes": 265109582,
+      "sha256": "27383e929b5ebb917be0348f8ff339c7103087c05f83a2ed3c7de66370170477",
+      "original_manifest_sha256": "5682414f3d60acca0e7bcc1a01f19834980f23668dceaa798d898e20d4648ad8",
+      "fold_seed": 5017,
+      "best_epoch_zero_based": 279,
+      "selection_rule": "Maximum inner-validation IoU; first epoch wins exact ties",
+      "outer_test": {
+        "iou": 0.8187049551708491,
+        "dice": 0.894432366160477,
+        "n": 33
+      },
+      "training_gpu": "NVIDIA GeForce RTX 5090",
+      "training_completed_at": "2026-09-22T10:04:08+0800"
+    },
+    {
+      "dataset": "busi_whu",
+      "config_id": "S_STATIC",
+      "fold": 0,
+      "file": "weights/busi_whu/fold0.pth",
+      "bytes": 265109582,
+      "sha256": "c818fefcc9f2ad1179724715d772f7688ef8e11991966c15dbb1fa47a87c3c78",
+      "original_manifest_sha256": "4ce24c91c13452f15af679380a0039811d54e74115728cab22854bd7a603ac48",
+      "fold_seed": 4099,
+      "best_epoch_zero_based": 348,
+      "selection_rule": "Maximum inner-validation IoU; first epoch wins exact ties",
+      "outer_test": {
+        "iou": 0.8021808722366466,
+        "dice": 0.8837786482973147,
+        "n": 186
+      },
+      "training_gpu": "NVIDIA GeForce RTX 5090",
+      "training_completed_at": "2026-09-22T11:02:37+0800"
+    },
+    {
+      "dataset": "bus_bra",
+      "config_id": "S_STATIC",
+      "fold": 0,
+      "file": "weights/bus_bra/fold0.pth",
+      "bytes": 265109582,
+      "sha256": "513ffd2d44b1decfcab747a096d9ee55ed0954badce6b8f1bd2fca146c861942",
+      "original_manifest_sha256": "33debf79f570e36cf13907bce75bc0a9bd6c9f5fec82dce601524a4ce902d459",
+      "fold_seed": 6251,
+      "best_epoch_zero_based": 215,
+      "selection_rule": "Maximum inner-validation IoU; first epoch wins exact ties",
+      "outer_test": {
+        "iou": 0.8245990065001273,
+        "dice": 0.8973578956439787,
+        "n": 375
+      },
+      "training_gpu": "NVIDIA GeForce RTX 5090",
+      "training_completed_at": "2026-09-22T12:46:56+0800"
+    },
+    {
+      "dataset": "tn3k",
+      "config_id": "S_STATIC",
+      "fold": 0,
+      "file": "weights/tn3k/fold0.pth",
+      "bytes": 265109582,
+      "sha256": "78a9501124b968c9e2576043604ed9db9c4b2cd027e9cb003d4726004d65f8c9",
+      "original_manifest_sha256": "0f7ab9d1d112edb32d0fb31db7d5cb53cd10d9a20d951f4d4e835667ae6867d6",
+      "fold_seed": 3341,
+      "best_epoch_zero_based": 266,
+      "selection_rule": "Maximum inner-validation IoU; first epoch wins exact ties",
+      "outer_test": {
+        "iou": 0.721647628879352,
+        "dice": 0.8134179240975811,
+        "n": 699
+      },
+      "training_gpu": "NVIDIA GeForce RTX 5090",
+      "training_completed_at": "2026-09-22T16:20:21+0800"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "name": "busi647_nested5_v1",
+  "dataset": "busi",
+  "dataset_version": "busi647-lesion-only",
+  "validation_design": "outer_5fold_test_with_inner_20pct_validation",
+  "analysis_unit": "image; patient and center metadata unavailable",
+  "sample_count": 647,
+  "group_count": 646,
+  "duplicate_group_count": 1,
+  "split_unit": "duplicate group of byte-identical images",
+  "outer_seed": 2981,
+  "inner_seeds": [
+    12981,
+    12982,
+    12983,
+    12984,
+    12985
+  ],
+  "role_counts": {
+    "train": [
+      413,
+      413,
+      414,
+      414,
+      414
+    ],
+    "inner_val": [
+      104,
+      104,
+      104,
+      104,
+      104
+    ],
+    "outer_test": [
+      130,
+      130,
+      129,
+      129,
+      129
+    ]
+  },
+  "sklearn_version": "1.6.1",
+  "dataset_manifest_sha256": "8c57d9fbd57b8270051da89bcc54edfc466a19e1bec4ada7c8c829006d6d9399",
+  "split_sha256": {
+    "fold0_split.csv": "11debeaae127f9d681c4d8b3a10c644a877f576819f001449275963f8daebcd5",
+    "fold1_split.csv": "53b3e2ba8d7dc416b2879ad9be5436106e66ac54c32798f80432dbc9caa0989a",
+    "fold2_split.csv": "3bb9bb6c1706dbb8c17d7e2068bffcee97989318b0eaae5010ad66c3f15ae251",
+    "fold3_split.csv": "8d203afb6ec888fafa1bf2eb4c664b9ff8060e0342a2b22bf347fa88515a3fb9",
+    "fold4_split.csv": "13524c5c2b18a75ba5cf6e627509403eb126b48e79b573da0c370194ffd75f7f"
+  },
+  "selection_rule": "maximum inner validation IoU; first epoch wins exact ties",
+  "outer_test_rule": "evaluate once after training using the selected checkpoint",
+  "threshold": 0.5,
+  "data_layout": {
+    "image_subdir": "busi/images",
+    "mask_subdir": "busi/masks",
+    "img_ext": ".png",
+    "mask_ext": "_mask.png"
+  },
+  "label_rule": {
+    "primary_mask_only": true,
+    "additional_masks_present": 18,
+    "additional_masks_merged": false,
+    "mask_normalisation": "data.dataset.Dataset: value/255, binarised only when max<1",
+    "inclusion_rule": "647 lesion images = 437 benign + 210 malignant; the 133 normal images of the 780-image release are excluded because they contain no lesion to segment.",
+    "notes": "18 additional *_mask_N.png files exist on 17 images, of which 16 add foreground outside the primary mask. They are NOT merged, preserving the supervision target of the earlier audited runs and of the manuscript. This is a disclosed limitation, not a silent choice. benign (433) and malignant (145) are byte-identical images with different masks; they are kept and forced into the same split group."
+  },
+  "original_dataset_manifest_sha256": "540b4882e29f238991d99777d15ec6ba749eb871bf042ef0ca0425b77baf6750",
+  "public_snapshot_note": "Only image_path/mask_path are made relative to the user-supplied data root. IDs, image/mask hashes, fold assignments, counts and evaluation rules are preserved."
+}

@@ -1,0 +1,6 @@
+{
+  "source_filename": "results1-revise-summary.csv",
+  "original_full_file_sha256": "7aa293a05a1661cf1887ad0505a7c5fae8b34a6cd491c7b696388ac2676429a3",
+  "selection": "Only U-KAN rows for GlaS, BUSI_WHU, BUS_BRA and TN3K; no other rows redistributed",
+  "scope": "This is an older summary, not matching original per-image evidence for the four questioned manuscript values."
+}

@@ -1,0 +1,22 @@
+{
+  "status": "complete",
+  "config_id": "UKAN_AUG",
+  "fold": 0,
+  "best_epoch_zero_based": 389,
+  "best_inner_val_iou": 0.8791077871098869,
+  "best_ckpt_score": 0.8791077871098869,
+  "ckpt_rule": "max_inner",
+  "outer_test": {
+    "iou": 0.837659566882512,
+    "dice": 0.9061963887350029,
+    "recall": 0.9061914645810895,
+    "precision": 0.9197773703177158,
+    "specificity": 0.9050609780400638,
+    "f1": 0.9061963887350029,
+    "loss": 0.24657991754286218,
+    "n": 33
+  },
+  "checkpoint_sha256": "a9e8d0de7e306ed81dd8f314e49314ee671511f828e3def0baaef6d8a7a89634",
+  "per_sample_sha256": "53df8400409ca10a391056c708daf36a4a903baff4d55b48833a0335befc5ead",
+  "completed_at": "2026-11-17T14:34:58+0800"
+}

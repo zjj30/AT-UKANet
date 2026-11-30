@@ -1,0 +1,26 @@
+{
+  "validation_date": "2026-11-30",
+  "train_entrypoint_help": "PASS",
+  "training_performed": false,
+  "profile_entrypoint": "PASS",
+  "profile": {
+    "config_id": "S_STATIC",
+    "input_shape": [
+      1,
+      3,
+      256,
+      256
+    ],
+    "params_total": 66215330,
+    "flops_total": 7804490752,
+    "gflops": 7.804490752,
+    "MAC_convention": "1 MAC = 2 FLOPs",
+    "torch": "2.8.0+cu128",
+    "precision": "FP32; TF32 disabled",
+    "note": "Architecture measurement. Historical latency belongs to its recorded RTX 5090 environment and is not guaranteed on another device."
+  },
+  "source_sha256": {
+    "profile_model.py": "27d94efe3904396f674d1b2122ff28cd6f661b8c7cb166a872a441d4465768d1",
+    "revision_nested/train_nested.py": "a43562280d9f8c37a48b64cf48ffde69162cf5ef3d4c9d924b8445777111c2d5"
+  }
+}

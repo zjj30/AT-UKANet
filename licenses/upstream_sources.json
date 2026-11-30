@@ -1,0 +1,18 @@
+[
+  {
+    "repository": "https://github.com/CUHK-AIM-Group/U-KAN",
+    "commit": "b20bf63490f01ba45cc2c18834bc0c4975c12715",
+    "license_file": "Seg_UKAN/LICENSE"
+  },
+  {
+    "repository": "https://github.com/Blealtan/efficient-kan",
+    "commit": "7b6ce1c87f18c8bc90c208f6b494042344216b11",
+    "license_file": "LICENSE"
+  },
+  {
+    "repository": "https://github.com/zjj30/AT-UKANet",
+    "commit": "ef8f6627cf5f444f8fc072626e32fbe85d21f4d8",
+    "license_file": null,
+    "status": "No project-wide LICENSE found in this Git tree"
+  }
+]

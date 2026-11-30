@@ -1,0 +1,13 @@
+{
+  "count": 6,
+  "bytes": 1590657492,
+  "all_sha256_match": true,
+  "files": [
+    "weights/busi/fold0.pth",
+    "weights/cvc/fold0.pth",
+    "weights/glas/fold0.pth",
+    "weights/busi_whu/fold0.pth",
+    "weights/bus_bra/fold0.pth",
+    "weights/tn3k/fold0.pth"
+  ]
+}

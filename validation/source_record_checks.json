@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "python_files_parsed": 27,
+  "public_text_files_scanned": 664,
+  "forbidden_private_path_or_identifier_matches": [],
+  "datasets": 6,
+  "records_public_folds": 140,
+  "records_per_image_rows": 29452,
+  "released_checkpoints": 6,
+  "independently_inferred_outer_fold_images": 1546,
+  "weights_cannot_reproduce_fivefold_mean_SD": true,
+  "scope": "Static syntax, release-content scope, targeted private-path/identifier scan and runtime source correspondence. Not a claim that all historical training was reproduced."
+}

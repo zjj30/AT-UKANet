@@ -1,0 +1,9 @@
+{
+  "filename": "AT-UKANet_public6_fold0_weights_20261130.zip",
+  "bytes": 1175726093,
+  "sha256": "3084fb720ffff79de7c30934cafd0b59a562b50a14a2d9576942c53942953ba9",
+  "files": 6,
+  "extracted_weight_bytes": 1590657492,
+  "purpose": "Fixed fold0 demonstration/use; insufficient for five-fold means/SD",
+  "published_url": "https://github.com/zjj30/AT-UKANet/releases/download/public-repro-fold0-20261130/AT-UKANet_public6_fold0_weights_20261130.zip"
+}

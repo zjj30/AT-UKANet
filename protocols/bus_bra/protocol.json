@@ -1,0 +1,70 @@
+{
+  "name": "bus_bra1875_nested5_v1",
+  "dataset": "bus_bra",
+  "dataset_version": "bus_bra1875",
+  "validation_design": "outer_5fold_test_with_inner_20pct_validation",
+  "design": "nested",
+  "test_coverage": "every_image_once",
+  "analysis_unit": "image; patient and center metadata unavailable",
+  "sample_count": 1875,
+  "group_count": 1875,
+  "duplicate_group_count": 0,
+  "split_unit": "duplicate group of byte-identical images",
+  "outer_seed": 6251,
+  "inner_seeds": [
+    16251,
+    16252,
+    16253,
+    16254,
+    16255
+  ],
+  "role_counts": {
+    "train": [
+      1200,
+      1200,
+      1200,
+      1200,
+      1200
+    ],
+    "inner_val": [
+      300,
+      300,
+      300,
+      300,
+      300
+    ],
+    "outer_test": [
+      375,
+      375,
+      375,
+      375,
+      375
+    ]
+  },
+  "sklearn_version": "1.6.1",
+  "dataset_manifest_sha256": "5975f653f87d1e434b43552f3390422cc9dac02e5a148e2292fd7209e623081d",
+  "split_sha256": {
+    "fold0_split.csv": "622a985b1ac036d4b2f9fe6de93ec2fbce3899e58d0e1215979765cd9f3f1181",
+    "fold1_split.csv": "f30b3e0df5dcd5c60effa2f817938ef916619b15a95e9e8322aa83c8e3df37bf",
+    "fold2_split.csv": "9019cc67ef76af879c55001d68fa1774d73a13dae270892f7f39ae1b1a6963eb",
+    "fold3_split.csv": "0686419a01d4a8a4aaf83b6eec7c18b1b19a8a5cacb5bb280142b89d4b2c30aa",
+    "fold4_split.csv": "4d6bbbda5e8b2f91705e288d0006c80e54c59875d1bb64f526224365cb06a26d"
+  },
+  "selection_rule": "maximum inner validation IoU; first epoch wins exact ties",
+  "outer_test_rule": "evaluate once after training using the selected checkpoint",
+  "threshold": 0.5,
+  "data_layout": {
+    "image_subdir": "bus_bra/images",
+    "mask_subdir": "bus_bra/masks",
+    "img_ext": ".png",
+    "mask_ext": "mask_.png"
+  },
+  "label_rule": {
+    "primary_mask_only": true,
+    "additional_masks_present": 0,
+    "mask_normalisation": "data.dataset.Dataset: value/255, binarised only when max<1",
+    "notes": "BUS-BRA local release: 1875 PNG pairs. Masks use the Dataset mask_.png convention (bus_0001-l -> masks/0/mask_0001-l.png)."
+  },
+  "original_dataset_manifest_sha256": "c94f70fcfb67841303809805d31c73e1fe7c35af4345a877e7af2e57fe597e7a",
+  "public_snapshot_note": "Only image_path/mask_path are made relative to the user-supplied data root. IDs, image/mask hashes, fold assignments, counts and evaluation rules are preserved."
+}

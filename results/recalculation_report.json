@@ -1,0 +1,9 @@
+{
+  "verification": "PASS",
+  "folds": 140,
+  "per_image_rows": 29452,
+  "model_dataset_combinations": 28,
+  "errors": [],
+  "inference_performed": false,
+  "scope": "Archived public-data count/metric consistency and five-fold reaggregation. Six released fold0 checkpoints cannot independently regenerate these five-fold scores."
+}

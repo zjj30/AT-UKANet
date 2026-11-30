@@ -1,0 +1,22 @@
+{
+  "status": "complete",
+  "config_id": "ROLL_AUG",
+  "fold": 0,
+  "best_epoch_zero_based": 285,
+  "best_inner_val_iou": 0.7458393488264646,
+  "best_ckpt_score": 0.7458393488264646,
+  "ckpt_rule": "max_inner",
+  "outer_test": {
+    "iou": 0.7281404788708066,
+    "dice": 0.8180766997045434,
+    "recall": 0.827997508927424,
+    "precision": 0.8677896275820768,
+    "specificity": 0.9826350899966068,
+    "f1": 0.8180766997045434,
+    "loss": 0.2658249334630707,
+    "n": 699
+  },
+  "checkpoint_sha256": "3f4c52c2dcc0f6ae49765d05914e4ebf04f535ae78659231cdfc2928e6dd7dc3",
+  "per_sample_sha256": "3c700eea955522d25b882029be212d6131f8385f727c155b40e04ea052552a42",
+  "completed_at": "2026-09-23T04:16:20+0800"
+}

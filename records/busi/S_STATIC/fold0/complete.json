@@ -1,0 +1,22 @@
+{
+  "status": "complete",
+  "config_id": "S_STATIC",
+  "fold": 0,
+  "best_epoch_zero_based": 269,
+  "best_inner_val_iou": 0.680179751233135,
+  "best_ckpt_score": 0.680179751233135,
+  "ckpt_rule": "max_inner",
+  "outer_test": {
+    "iou": 0.73014887544669,
+    "dice": 0.8087193500864756,
+    "recall": 0.8260420723336963,
+    "precision": 0.8280475388748477,
+    "specificity": 0.9720298670262221,
+    "f1": 0.8087193500864756,
+    "loss": 0.2828304045475446,
+    "n": 130
+  },
+  "checkpoint_sha256": "941d3c02d6d878636c343c1d69fbf08d539a1acaae2f92b432545bf4ba1fc8f0",
+  "per_sample_sha256": "29cff8ee03c7688a7cfd3c9ba5ddd2ed3b91d128a55e55505e3a354daa95dd95",
+  "completed_at": "2026-09-21T11:28:45+0800"
+}

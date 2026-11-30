@@ -1,0 +1,70 @@
+{
+  "name": "tn3k3493_nested5_v1",
+  "dataset": "tn3k",
+  "dataset_version": "tn3k3493-nested5-not-official-split",
+  "validation_design": "outer_5fold_test_with_inner_20pct_validation",
+  "design": "nested",
+  "test_coverage": "every_image_once",
+  "analysis_unit": "image; patient and center metadata unavailable",
+  "sample_count": 3493,
+  "group_count": 3493,
+  "duplicate_group_count": 0,
+  "split_unit": "duplicate group of byte-identical images",
+  "outer_seed": 3341,
+  "inner_seeds": [
+    13341,
+    13342,
+    13343,
+    13344,
+    13345
+  ],
+  "role_counts": {
+    "train": [
+      2235,
+      2235,
+      2235,
+      2236,
+      2236
+    ],
+    "inner_val": [
+      559,
+      559,
+      559,
+      559,
+      559
+    ],
+    "outer_test": [
+      699,
+      699,
+      699,
+      698,
+      698
+    ]
+  },
+  "sklearn_version": "1.6.1",
+  "dataset_manifest_sha256": "5d0d48cf3f0b2edfe49869492e73f2bb9dad6416fb64c8d84b9109f459c62bc6",
+  "split_sha256": {
+    "fold0_split.csv": "4b718fa8ab16c82fc5e96f6c3e0190659b4c00eb10bcf4ce0b5ec1f7617fc5b1",
+    "fold1_split.csv": "a788f3ed8c4e3f6960ab65638541c24a822f4f4183910ca3a50815aa4fc0b5be",
+    "fold2_split.csv": "e8cafa8e6c1ceba1182504e13f6e62da570ea409b29da910b47aed1dd73cbb19",
+    "fold3_split.csv": "acd10fe2ea42e3c9f1e1118fc4de7ddcbb0f03500b005ecf1d20709bd18c953c",
+    "fold4_split.csv": "ae9174a233624a5462bc3fc53a1336ed680ae83a5adb292891b111fa0d8c7174"
+  },
+  "selection_rule": "maximum inner validation IoU; first epoch wins exact ties",
+  "outer_test_rule": "evaluate once after training using the selected checkpoint",
+  "threshold": 0.5,
+  "data_layout": {
+    "image_subdir": "TN3K/TN3K/images",
+    "mask_subdir": "TN3K/TN3K/masks",
+    "img_ext": ".jpg",
+    "mask_ext": ".jpg"
+  },
+  "label_rule": {
+    "primary_mask_only": true,
+    "additional_masks_present": 0,
+    "mask_normalisation": "data.dataset.Dataset: value/255, soft targets when max==255",
+    "notes": "Local release has 3493 image/mask pairs and no official train/test list files. This nested five-fold protocol is a revision-time harmonised split for fair cross-method comparison; it is NOT the TN3K paper's predefined train/test partition. Soft anti-aliased boundaries are common (max 255 with intermediate values)."
+  },
+  "original_dataset_manifest_sha256": "86a9364ce437143bbafe6195c91181dd35a1680cb613fa65c4ab0401ee8ead54",
+  "public_snapshot_note": "Only image_path/mask_path are made relative to the user-supplied data root. IDs, image/mask hashes, fold assignments, counts and evaluation rules are preserved."
+}

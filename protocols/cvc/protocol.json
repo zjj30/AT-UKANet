@@ -1,0 +1,68 @@
+{
+  "name": "cvc612_nested5_v1",
+  "dataset": "cvc",
+  "dataset_version": "cvc612",
+  "validation_design": "outer_5fold_test_with_inner_20pct_validation",
+  "analysis_unit": "image; patient and center metadata unavailable",
+  "sample_count": 612,
+  "group_count": 612,
+  "duplicate_group_count": 0,
+  "split_unit": "duplicate group of byte-identical images",
+  "outer_seed": 1187,
+  "inner_seeds": [
+    11187,
+    11188,
+    11189,
+    11190,
+    11191
+  ],
+  "role_counts": {
+    "train": [
+      391,
+      391,
+      392,
+      392,
+      392
+    ],
+    "inner_val": [
+      98,
+      98,
+      98,
+      98,
+      98
+    ],
+    "outer_test": [
+      123,
+      123,
+      122,
+      122,
+      122
+    ]
+  },
+  "sklearn_version": "1.6.1",
+  "dataset_manifest_sha256": "0ebee1f39a2a25e3e7752b10f88a6ab3dc50768e917dbedf346075028f5dc878",
+  "split_sha256": {
+    "fold0_split.csv": "978d50ff4dd0296f4a4115d9c1d7cd41ba590e764a424e284cac4f54054f6b60",
+    "fold1_split.csv": "70a6d92b8596f8f6b2f1463c10d735abe546c399c81dcbeedfd3725f64e0f773",
+    "fold2_split.csv": "d525112a30dcb365e16f524b6a80f7406e3c2e75c58d09aa59ffaf347a7bda78",
+    "fold3_split.csv": "2b3a75dc5176b3152b4ddafd42489990deb2244389604713283983c426bec31a",
+    "fold4_split.csv": "9e978808cb44a00c6c64b7559b8a01095a1c2922a581e3291d61701a302479fe"
+  },
+  "selection_rule": "maximum inner validation IoU; first epoch wins exact ties",
+  "outer_test_rule": "evaluate once after training using the selected checkpoint",
+  "threshold": 0.5,
+  "data_layout": {
+    "image_subdir": "cvc/images",
+    "mask_subdir": "cvc/masks",
+    "img_ext": ".png",
+    "mask_ext": ".png"
+  },
+  "label_rule": {
+    "primary_mask_only": true,
+    "additional_masks_present": 0,
+    "mask_normalisation": "data.dataset.Dataset: value/255, binarised only when max<1",
+    "notes": "138 of 612 masks contain intermediate values with max 255, so they remain soft targets under the existing normalisation. Median intermediate area is 0.5 percent of foreground, consistent with anti-aliased boundaries. The rule is inherited unchanged for comparability; evaluation always thresholds at 0.5."
+  },
+  "original_dataset_manifest_sha256": "63252e50d1faf8729c0ed77d16fb4648238a8d24e4c5a004581fff0807992dea",
+  "public_snapshot_note": "Only image_path/mask_path are made relative to the user-supplied data root. IDs, image/mask hashes, fold assignments, counts and evaluation rules are preserved."
+}

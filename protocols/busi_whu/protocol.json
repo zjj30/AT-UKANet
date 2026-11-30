@@ -1,0 +1,70 @@
+{
+  "name": "busi_whu927_nested5_v1",
+  "dataset": "busi_whu",
+  "dataset_version": "busi_whu927",
+  "validation_design": "outer_5fold_test_with_inner_20pct_validation",
+  "design": "nested",
+  "test_coverage": "every_image_once",
+  "analysis_unit": "image; patient and center metadata unavailable",
+  "sample_count": 927,
+  "group_count": 927,
+  "duplicate_group_count": 0,
+  "split_unit": "duplicate group of byte-identical images",
+  "outer_seed": 4099,
+  "inner_seeds": [
+    14099,
+    14100,
+    14101,
+    14102,
+    14103
+  ],
+  "role_counts": {
+    "train": [
+      592,
+      592,
+      593,
+      593,
+      593
+    ],
+    "inner_val": [
+      149,
+      149,
+      149,
+      149,
+      149
+    ],
+    "outer_test": [
+      186,
+      186,
+      185,
+      185,
+      185
+    ]
+  },
+  "sklearn_version": "1.6.1",
+  "dataset_manifest_sha256": "6717dc985de6bdb46387ecd50ec37d1d987e7df9c35e06e2593142d1f18f6c09",
+  "split_sha256": {
+    "fold0_split.csv": "701280494825e864471bc0686a501b49965aaa12882e8a10aee7e36cab1a7a6e",
+    "fold1_split.csv": "719d58df7a244cafeb7880a53a40affdebab5286d49b7f66a460343818bf33e2",
+    "fold2_split.csv": "d7caad734a2cc2c2d5041feaea598ea711bf8e3c4f4842909cf8050f7c1d469c",
+    "fold3_split.csv": "c8c1a92ae45cb4af26e98e6067fd199a2f2b22ce8dfadfc1480ce9509aa3cb17",
+    "fold4_split.csv": "eafdcb7bc15d9b96128eb20f8ccb73bb6b843696d7741a11a002242aed82d564"
+  },
+  "selection_rule": "maximum inner validation IoU; first epoch wins exact ties",
+  "outer_test_rule": "evaluate once after training using the selected checkpoint",
+  "threshold": 0.5,
+  "data_layout": {
+    "image_subdir": "busi_whu/images",
+    "mask_subdir": "busi_whu/masks",
+    "img_ext": ".bmp",
+    "mask_ext": "_anno.bmp"
+  },
+  "label_rule": {
+    "primary_mask_only": true,
+    "additional_masks_present": 0,
+    "mask_normalisation": "data.dataset.Dataset: value/255, binarised only when max<1",
+    "notes": "927 BMP pairs; masks named {stem}_anno.bmp. Manuscript text that cited 1001 should be corrected to 927 for this local release."
+  },
+  "original_dataset_manifest_sha256": "f879be193ad5e98abd27612b20a7aa60faea87f080bfb4582ca1a31bd15e5899",
+  "public_snapshot_note": "Only image_path/mask_path are made relative to the user-supplied data root. IDs, image/mask hashes, fold assignments, counts and evaluation rules are preserved."
+}

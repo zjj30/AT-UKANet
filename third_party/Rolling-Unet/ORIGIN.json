@@ -1,0 +1,8 @@
+{
+  "name": "Rolling-Unet",
+  "repository": "https://github.com/Jiaoyang45/Rolling-Unet",
+  "commit": "8a43d40c218917e454c0584a853757e3a2cf9c80",
+  "license": "MIT",
+  "selected_model": "Rolling_Unet_L",
+  "selection_reason": "Preselected from the official paper because L reports the highest BUSI IoU among the official S/M/L variants (67.81)"
+}

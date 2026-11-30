@@ -1,0 +1,88 @@
+{
+  "busi": {
+    "protocol": "protocols/busi",
+    "sample_count": 647,
+    "image_subdir": "busi/images",
+    "mask_subdir": "busi/masks",
+    "img_ext": ".png",
+    "mask_ext": "_mask.png",
+    "label_rule": {
+      "primary_mask_only": true,
+      "additional_masks_present": 18,
+      "additional_masks_merged": false,
+      "mask_normalisation": "data.dataset.Dataset: value/255, binarised only when max<1",
+      "inclusion_rule": "647 lesion images = 437 benign + 210 malignant; the 133 normal images of the 780-image release are excluded because they contain no lesion to segment.",
+      "notes": "18 additional *_mask_N.png files exist on 17 images, of which 16 add foreground outside the primary mask. They are NOT merged, preserving the supervision target of the earlier audited runs and of the manuscript. This is a disclosed limitation, not a silent choice. benign (433) and malignant (145) are byte-identical images with different masks; they are kept and forced into the same split group."
+    }
+  },
+  "cvc": {
+    "protocol": "protocols/cvc",
+    "sample_count": 612,
+    "image_subdir": "cvc/images",
+    "mask_subdir": "cvc/masks",
+    "img_ext": ".png",
+    "mask_ext": ".png",
+    "label_rule": {
+      "primary_mask_only": true,
+      "additional_masks_present": 0,
+      "mask_normalisation": "data.dataset.Dataset: value/255, binarised only when max<1",
+      "notes": "138 of 612 masks contain intermediate values with max 255, so they remain soft targets under the existing normalisation. Median intermediate area is 0.5 percent of foreground, consistent with anti-aliased boundaries. The rule is inherited unchanged for comparability; evaluation always thresholds at 0.5."
+    }
+  },
+  "glas": {
+    "protocol": "protocols/glas",
+    "sample_count": 165,
+    "image_subdir": "glas/images",
+    "mask_subdir": "glas/masks",
+    "img_ext": ".png",
+    "mask_ext": ".png",
+    "label_rule": {
+      "primary_mask_only": true,
+      "additional_masks_present": 0,
+      "mask_normalisation": "data.dataset.Dataset: value/255; instance IDs 1..K become binary because max<1 after /255, then mask[mask>0]=1",
+      "notes": "Standard GlaS gland masks are instance-labelled (integer IDs). Under the existing Dataset rule they collapse to a binary gland vs background map. This matches binary segmentation evaluation; it is not multi-instance gland ID prediction. Count is 165 images."
+    }
+  },
+  "busi_whu": {
+    "protocol": "protocols/busi_whu",
+    "sample_count": 927,
+    "image_subdir": "busi_whu/images",
+    "mask_subdir": "busi_whu/masks",
+    "img_ext": ".bmp",
+    "mask_ext": "_anno.bmp",
+    "label_rule": {
+      "primary_mask_only": true,
+      "additional_masks_present": 0,
+      "mask_normalisation": "data.dataset.Dataset: value/255, binarised only when max<1",
+      "notes": "927 BMP pairs; masks named {stem}_anno.bmp. Manuscript text that cited 1001 should be corrected to 927 for this local release."
+    }
+  },
+  "bus_bra": {
+    "protocol": "protocols/bus_bra",
+    "sample_count": 1875,
+    "image_subdir": "bus_bra/images",
+    "mask_subdir": "bus_bra/masks",
+    "img_ext": ".png",
+    "mask_ext": "mask_.png",
+    "label_rule": {
+      "primary_mask_only": true,
+      "additional_masks_present": 0,
+      "mask_normalisation": "data.dataset.Dataset: value/255, binarised only when max<1",
+      "notes": "BUS-BRA local release: 1875 PNG pairs. Masks use the Dataset mask_.png convention (bus_0001-l -> masks/0/mask_0001-l.png)."
+    }
+  },
+  "tn3k": {
+    "protocol": "protocols/tn3k",
+    "sample_count": 3493,
+    "image_subdir": "TN3K/TN3K/images",
+    "mask_subdir": "TN3K/TN3K/masks",
+    "img_ext": ".jpg",
+    "mask_ext": ".jpg",
+    "label_rule": {
+      "primary_mask_only": true,
+      "additional_masks_present": 0,
+      "mask_normalisation": "data.dataset.Dataset: value/255, soft targets when max==255",
+      "notes": "Local release has 3493 image/mask pairs and no official train/test list files. This nested five-fold protocol is a revision-time harmonised split for fair cross-method comparison; it is NOT the TN3K paper's predefined train/test partition. Soft anti-aliased boundaries are common (max 255 with intermediate values)."
+    }
+  }
+}

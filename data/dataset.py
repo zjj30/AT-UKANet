@@ -55,7 +55,10 @@ class Dataset(torch.utils.data.Dataset):
     def __getitem__(self, idx):
         img_id = self.img_ids[idx]
         
-        img = cv2.imread(os.path.join(self.img_dir, img_id + self.img_ext))
+        img_path = os.path.join(self.img_dir, img_id + self.img_ext)
+        img = cv2.imread(img_path)
+        if img is None:
+            raise FileNotFoundError(f'Unable to read image: {img_path}')
 
         mask = []
         for i in range(self.num_classes):
@@ -76,7 +79,10 @@ class Dataset(torch.utils.data.Dataset):
                 mask_path = os.path.join(self.mask_dir, str(i), img_id + self.mask_ext)
             
             # print(mask_path)
-            mask.append(cv2.imread(mask_path, cv2.IMREAD_GRAYSCALE)[..., None])
+            mask_image = cv2.imread(mask_path, cv2.IMREAD_GRAYSCALE)
+            if mask_image is None:
+                raise FileNotFoundError(f'Unable to read mask: {mask_path}')
+            mask.append(mask_image[..., None])
         mask = np.dstack(mask)
 
         if self.transform is not None:
