@@ -1,16 +1,9 @@
-# Public-data fold0 demonstration release — 2026-11-30
 
-- Six unchanged AT-UKANet S_STATIC checkpoints, fixed fold0 on six public datasets.
-- Portable inference/evaluation entry points with strict checkpoint SHA256 and state-dictionary checks.
-- Public-data protocols and140 archived folds, with29,452 per-image metric records.
-- Offline count/metric verification and explicit sample/population fold SD summaries.
-- Known paper-value/source/hardware differences retained in the provenance documentation.
-- No raw medical images, reference masks, private-dataset samples or credentials.
+# Public-data reproduction update · 2026-12-06
 
-**These six checkpoints are for use and demonstration; they cannot reproduce five-fold means or standard deviations.** They are not a five-fold ensemble and not selected using outer-test scores.
+- Updated BUS-BRA to the R3 seed 1 runs for U-KAN, Rolling-UNet-L and AT-UKANet, with five folds per model.
+- Replaced only the BUS-BRA S_STATIC demonstration checkpoint with seed 1, fold 0. The other five demonstration checkpoint files are byte-identical to the November 30 release.
+- Consolidated results, logs, validation and evidence under [reproducibility/](reproducibility/README.md).
+- Preserved the November 30 snapshot and its old BUS-BRA seed 0 weight for comparison.
 
-Source files and weight assets are supplied separately. The weight ZIP expands to a `weights/` folder intended for extraction into the source repository root. The matching code and records are fixed by tag `public-repro-fold0-20261130`.
-
-Licensing follows the existing repository's current unspecified project-wide status. Applicable upstream MIT copyright notices are included. See LICENSE_STATUS.txt.
-
-**不能凭这六个权重复现五折均值和标准差。** 六份权重固定为各公共数据集的fold0，供使用和演示，不是五折集成。
+These six checkpoints are for use and demonstration. They cannot reproduce five-fold means or standard deviations. Use the stored evaluation records to reaggregate the public five-fold results.

@@ -1,4 +1,4 @@
-"""Verify the source snapshot and optionally all six unchanged checkpoints."""
+"""Verify the source snapshot and optionally all six demonstration checkpoints."""
 from pathlib import Path
 import argparse
 import csv

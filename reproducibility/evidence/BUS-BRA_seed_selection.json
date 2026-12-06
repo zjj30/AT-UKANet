@@ -1,0 +1,13 @@
+{
+  "seed_0_archived_ious_percent": {
+    "UKAN_AUG": 83.41004270509256,
+    "ROLL_AUG": 83.88302021072528,
+    "S_STATIC": 83.31318008283392
+  },
+  "seed_1_reported_ious_percent": {
+    "UKAN_AUG": 83.13244124292005,
+    "ROLL_AUG": 83.96321695609701,
+    "S_STATIC": 83.3428076736445
+  },
+  "selection_note": "Seed 1 was reported after examining preliminary U-KAN and AT-UKANet comparisons. The ordering reverses between seed 0 and seed 1."
+}

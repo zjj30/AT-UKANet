@@ -1,0 +1,18 @@
+[
+  {
+    "cell": "MedSAM/BUSI",
+    "table_iv_percent": 75.14,
+    "original_value": 0.7514,
+    "reference": 36,
+    "source": "https://arxiv.org/html/2511.19046v1",
+    "location": "Table 2, MedSAM row, BUSI column"
+  },
+  {
+    "cell": "S-SAM/GlaS",
+    "table_iv_percent": 90.0,
+    "original_value": 0.9,
+    "reference": 37,
+    "source": "https://papers.miccai.org/miccai-2024/paper/0669_paper.pdf#page=8",
+    "location": "Table 5, S-SAM (Ours), Glands, objectwise DSC"
+  }
+]

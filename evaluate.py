@@ -74,10 +74,11 @@ def evaluate_dataset(dataset, data_root, checkpoint, output_dir, device='cpu', b
     output_dir.mkdir(parents=True, exist_ok=True)
     with (output_dir / 'per_image.csv').open('w', encoding='utf-8', newline='') as f:
         w = csv.DictWriter(f, fieldnames=list(records[0])); w.writeheader(); w.writerows(records)
-    with (ROOT / f'records/{dataset}/S_STATIC/fold0/outer_test_per_sample.csv').open(encoding='utf-8-sig', newline='') as f:
+    with (ROOT / f'reproducibility/records/{dataset}/S_STATIC/fold0/outer_test_per_sample.csv').open(encoding='utf-8-sig', newline='') as f:
         archived = {r['sample_id']: r for r in csv.DictReader(f)}
     count_mismatches = sum(any(r[k] != int(archived[r['sample_id']][k]) for k in ('tp', 'fp', 'fn', 'tn')) for r in records)
     summary = {'dataset': dataset, 'config_id': 'S_STATIC', 'fold': 0, 'n': len(records),
+               'run_seed_id': release.get('run_seed_id') if verify_checkpoint else None,
                'iou': float(np.mean([r['iou'] for r in records])),
                'dice': float(np.mean([r['dice'] for r in records])),
                'count_mismatches_from_archived_per_image': count_mismatches,

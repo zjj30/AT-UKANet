@@ -32,10 +32,12 @@ def writecsv(path, rows):
 def recompute(output):
     output = Path(output); output.mkdir(parents=True, exist_ok=True)
     fold_rows = []; groups = defaultdict(list); errors = []; all_images = 0
-    for complete_file in sorted((ROOT / 'records').glob('*/*/fold*/complete.json')):
+    for complete_file in sorted((ROOT / 'reproducibility' / 'records').glob('*/*/fold*/complete.json')):
         folder = complete_file.parent
         dataset, config, fold = folder.parts[-3], folder.parts[-2], int(folder.name[4:])
         complete = json.loads(complete_file.read_text(encoding='utf-8'))
+        metadata = json.loads((folder / 'run_metadata.json').read_text(encoding='utf-8'))
+        seed_id = metadata.get('run_seed_id', metadata['spec'].get('run_seed_id', 0))
         records_path = folder / 'outer_test_per_sample.csv'
         if sha(records_path) != complete['per_sample_sha256']:
             errors.append(f'{dataset}/{config}/{fold}: original per-image file hash differs')
@@ -59,14 +61,14 @@ def recompute(output):
             value = float(np.mean([float(r[metric]) for r in images]))
             if abs(value - complete['outer_test'][metric]) > 1e-12:
                 errors.append(f'{dataset}/{config}/{fold}: complete.json mean differs')
-            fold_rows.append({'dataset': dataset, 'config_id': config, 'fold': fold,
+            fold_rows.append({'dataset': dataset, 'config_id': config, 'run_seed_id': seed_id, 'fold': fold,
                               'metric': metric, 'n': len(images), 'mean': value})
-            groups[(dataset, config, metric)].append(value)
+            groups[(dataset, config, seed_id, metric)].append(value)
     summary = []
-    for (d, c, m), values in sorted(groups.items()):
+    for (d, c, seed_id, m), values in sorted(groups.items()):
         if len(values) != 5:
             errors.append(f'{d}/{c}/{m}: expected five folds')
-        summary.append({'dataset': d, 'config_id': c, 'metric': m, 'n_folds': len(values),
+        summary.append({'dataset': d, 'config_id': c, 'run_seed_id': seed_id, 'metric': m, 'n_folds': len(values),
                         'mean_percent': float(np.mean(values) * 100),
                         'sample_SD_percent_ddof1': float(np.std(values, ddof=1) * 100),
                         'population_SD_percent_ddof0': float(np.std(values, ddof=0) * 100),

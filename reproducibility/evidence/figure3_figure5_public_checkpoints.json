@@ -1,0 +1,316 @@
+[
+  {
+    "dataset": "BUSI",
+    "model": "U-KAN",
+    "config_id": "UKAN_AUG",
+    "outer_fold": 1,
+    "training_seed_id": 0,
+    "best_epoch_zero_based": 227,
+    "checkpoint_sha256": "fe56f46effeceeba3fb9e654455a5e4b3e5050de1e454b4ea2d8b28fd23295bf",
+    "split_protocol_sha256": "b82e6a77871331431de4b726c43b312526b8fca8168ddd0bebb80abfed4743a4",
+    "case_id": "malignant (15)",
+    "image_iou": 0.7726565106206347,
+    "archive_prediction_sha256": "a15c814468443017533417324b745f5d32a743fcfb22298bfbe6c73486721618",
+    "mask_replay_disagreeing_pixels": 0,
+    "source_hash_differences": [
+      "revision_nested/matrix.py"
+    ]
+  },
+  {
+    "dataset": "BUSI",
+    "model": "Rolling-UNet-L",
+    "config_id": "ROLL_AUG",
+    "outer_fold": 1,
+    "training_seed_id": 0,
+    "best_epoch_zero_based": 223,
+    "checkpoint_sha256": "6be716fda5406137a1c8ecc3691f2d16a2a2c4cf2a8955880832a263e0104331",
+    "split_protocol_sha256": "b82e6a77871331431de4b726c43b312526b8fca8168ddd0bebb80abfed4743a4",
+    "case_id": "malignant (15)",
+    "image_iou": 0.7726071469621245,
+    "archive_prediction_sha256": "15631ad5f8747227817576d349634562c3c68b8d3194cd32fd5cee1cde9968f0",
+    "mask_replay_disagreeing_pixels": 0,
+    "source_hash_differences": [
+      "revision_nested/train_nested.py",
+      "revision_nested/model_variants.py",
+      "revision_nested/matrix.py",
+      "revision_nested/external_baselines.py",
+      "nets/archs_ukan_pfan.py",
+      "nets/ATConv.py"
+    ]
+  },
+  {
+    "dataset": "BUSI",
+    "model": "AT-UKANet",
+    "config_id": "S_STATIC",
+    "outer_fold": 1,
+    "training_seed_id": 0,
+    "best_epoch_zero_based": 274,
+    "checkpoint_sha256": "43414ebb084fd06b71465f3b005ae7a3025269c0eb919a0b95b32600bd9e5a90",
+    "split_protocol_sha256": "b82e6a77871331431de4b726c43b312526b8fca8168ddd0bebb80abfed4743a4",
+    "case_id": "malignant (15)",
+    "image_iou": 0.8012474713429915,
+    "archive_prediction_sha256": "dc6a57891aeacaeb26bbfd2307f4cb8cafd7f2395a9c38de8f1d6fb647ff988f",
+    "mask_replay_disagreeing_pixels": 0,
+    "source_hash_differences": [
+      "revision_nested/train_nested.py",
+      "revision_nested/matrix.py",
+      "revision_nested/external_baselines.py"
+    ]
+  },
+  {
+    "dataset": "GlaS",
+    "model": "U-KAN",
+    "config_id": "UKAN_AUG",
+    "outer_fold": 0,
+    "training_seed_id": 0,
+    "best_epoch_zero_based": 389,
+    "checkpoint_sha256": "a9e8d0de7e306ed81dd8f314e49314ee671511f828e3def0baaef6d8a7a89634",
+    "split_protocol_sha256": "d88cf17339b0db6d8d26ae488c46531f5e3eb7932e882be7262214323a185f9d",
+    "case_id": "93",
+    "image_iou": 0.7934749153593664,
+    "archive_prediction_sha256": "404a85eda3b649be208490e6df80968a8b24cef62335b2d187cbe71f3c0fd512",
+    "mask_replay_disagreeing_pixels": 0,
+    "source_hash_differences": []
+  },
+  {
+    "dataset": "GlaS",
+    "model": "Rolling-UNet-L",
+    "config_id": "ROLL_AUG",
+    "outer_fold": 0,
+    "training_seed_id": 0,
+    "best_epoch_zero_based": 296,
+    "checkpoint_sha256": "aa542e63d7226c8d15449992056f7b7942bc45b059da312ba93ae2fe9b0e536e",
+    "split_protocol_sha256": "d88cf17339b0db6d8d26ae488c46531f5e3eb7932e882be7262214323a185f9d",
+    "case_id": "93",
+    "image_iou": 0.8985763725031517,
+    "archive_prediction_sha256": "0f52deb69c660c2acca119e4aa7a5952bcaa02fc0fd42f351904c8c5cc459937",
+    "mask_replay_disagreeing_pixels": 0,
+    "source_hash_differences": [
+      "revision_nested/matrix.py",
+      "revision_nested/external_baselines.py"
+    ]
+  },
+  {
+    "dataset": "GlaS",
+    "model": "AT-UKANet",
+    "config_id": "S_STATIC",
+    "outer_fold": 0,
+    "training_seed_id": 0,
+    "best_epoch_zero_based": 279,
+    "checkpoint_sha256": "27383e929b5ebb917be0348f8ff339c7103087c05f83a2ed3c7de66370170477",
+    "split_protocol_sha256": "d88cf17339b0db6d8d26ae488c46531f5e3eb7932e882be7262214323a185f9d",
+    "case_id": "93",
+    "image_iou": 0.8304197837132044,
+    "archive_prediction_sha256": "213a0192be0fcddace9aa88fbf06558250ccd6c42441588a9b5247f4eac73d3c",
+    "mask_replay_disagreeing_pixels": 0,
+    "source_hash_differences": [
+      "revision_nested/matrix.py",
+      "revision_nested/external_baselines.py"
+    ]
+  },
+  {
+    "dataset": "CVC",
+    "model": "U-KAN",
+    "config_id": "UKAN_AUG",
+    "outer_fold": 2,
+    "training_seed_id": 0,
+    "best_epoch_zero_based": 340,
+    "checkpoint_sha256": "06032067a0d200b801828cc3a0166c441e618e0315263827339e2d451ea62519",
+    "split_protocol_sha256": "31522ecfd9ee1c3394c2396afb7d01307923910f5b8f70ca96f4d08a6a3960fd",
+    "case_id": "248",
+    "image_iou": 0.8906960057415606,
+    "archive_prediction_sha256": "b88679e592a19cd426ac4dd5d4dc417bfa79c553c5781bf8fb8e809273b05c28",
+    "mask_replay_disagreeing_pixels": 0,
+    "source_hash_differences": [
+      "revision_nested/matrix.py"
+    ]
+  },
+  {
+    "dataset": "CVC",
+    "model": "Rolling-UNet-L",
+    "config_id": "ROLL_AUG",
+    "outer_fold": 2,
+    "training_seed_id": 0,
+    "best_epoch_zero_based": 340,
+    "checkpoint_sha256": "5b3d7ece6aa22dd10126ed651127abe13b81d46d1c950db865b4a8719059b597",
+    "split_protocol_sha256": "31522ecfd9ee1c3394c2396afb7d01307923910f5b8f70ca96f4d08a6a3960fd",
+    "case_id": "248",
+    "image_iou": 0.7598883649335012,
+    "archive_prediction_sha256": "fbce2a7c8b3a25062953a99ce260529d41add9163d74b9b7c7d92e630af28f7f",
+    "mask_replay_disagreeing_pixels": 0,
+    "source_hash_differences": [
+      "revision_nested/train_nested.py",
+      "revision_nested/model_variants.py",
+      "revision_nested/matrix.py",
+      "revision_nested/external_baselines.py",
+      "nets/archs_ukan_pfan.py",
+      "nets/ATConv.py"
+    ]
+  },
+  {
+    "dataset": "CVC",
+    "model": "AT-UKANet",
+    "config_id": "S_STATIC",
+    "outer_fold": 2,
+    "training_seed_id": 0,
+    "best_epoch_zero_based": 389,
+    "checkpoint_sha256": "f808111b92f0efeea821d7bfbb77d1533938f59d1a335ac9b842ccd6dcedab07",
+    "split_protocol_sha256": "31522ecfd9ee1c3394c2396afb7d01307923910f5b8f70ca96f4d08a6a3960fd",
+    "case_id": "248",
+    "image_iou": 0.8630305745339564,
+    "archive_prediction_sha256": "e434ee6a08f4bde92fac495b51833a4a947f2f58093f32f6c3d6a207d7a9a4a4",
+    "mask_replay_disagreeing_pixels": 0,
+    "source_hash_differences": [
+      "revision_nested/train_nested.py",
+      "revision_nested/matrix.py",
+      "revision_nested/external_baselines.py"
+    ]
+  },
+  {
+    "dataset": "BUSI-WHU",
+    "model": "U-KAN",
+    "config_id": "UKAN_AUG",
+    "outer_fold": 0,
+    "training_seed_id": 0,
+    "best_epoch_zero_based": 348,
+    "checkpoint_sha256": "e55da5584e4d2a2fdc3bd76e7db529fd4fc92db5a754fd09d50b824977fe4331",
+    "split_protocol_sha256": "b08fab70b51a73ade585c9e5cbc9d0bd94a6ab03140560b3cd504a43e1381c01",
+    "case_id": "00193",
+    "image_iou": 0.812601048455183,
+    "archive_prediction_sha256": "2f54cc42998c22e5bf1ce7b85643e15a7a290ec73911b26db64093e1e54b95ab",
+    "mask_replay_disagreeing_pixels": 0,
+    "source_hash_differences": []
+  },
+  {
+    "dataset": "BUSI-WHU",
+    "model": "Rolling-UNet-L",
+    "config_id": "ROLL_AUG",
+    "outer_fold": 0,
+    "training_seed_id": 0,
+    "best_epoch_zero_based": 311,
+    "checkpoint_sha256": "5af14f2da401e5b68c93b28515da545bfa06d79f7af71b1893ece4c0ddffe897",
+    "split_protocol_sha256": "b08fab70b51a73ade585c9e5cbc9d0bd94a6ab03140560b3cd504a43e1381c01",
+    "case_id": "00193",
+    "image_iou": 0.6941539687297373,
+    "archive_prediction_sha256": "4241703c068a3b95f21f96f1e16e50940507d46590cc30d6926c6ae6019d4e6c",
+    "mask_replay_disagreeing_pixels": 0,
+    "source_hash_differences": [
+      "revision_nested/matrix.py",
+      "revision_nested/external_baselines.py"
+    ]
+  },
+  {
+    "dataset": "BUSI-WHU",
+    "model": "AT-UKANet",
+    "config_id": "S_STATIC",
+    "outer_fold": 0,
+    "training_seed_id": 0,
+    "best_epoch_zero_based": 348,
+    "checkpoint_sha256": "c818fefcc9f2ad1179724715d772f7688ef8e11991966c15dbb1fa47a87c3c78",
+    "split_protocol_sha256": "b08fab70b51a73ade585c9e5cbc9d0bd94a6ab03140560b3cd504a43e1381c01",
+    "case_id": "00193",
+    "image_iou": 0.4525214459292284,
+    "archive_prediction_sha256": "220365d95921f7db8c4e89850050c99834fa46b6b91d903ba8ca69f59933aa36",
+    "mask_replay_disagreeing_pixels": 0,
+    "source_hash_differences": [
+      "revision_nested/matrix.py",
+      "revision_nested/external_baselines.py"
+    ]
+  },
+  {
+    "dataset": "TN3K",
+    "model": "U-KAN",
+    "config_id": "UKAN_AUG",
+    "outer_fold": 2,
+    "training_seed_id": 0,
+    "best_epoch_zero_based": 265,
+    "checkpoint_sha256": "43dd3d0150806454433f745e113e03838442e71c4a549ea7b39b9e0f3a0bd8ab",
+    "split_protocol_sha256": "5179cbf281da2fc9e8845da969aa2173535c3bd6caa801971d6d3fda38ea2955",
+    "case_id": "1654",
+    "image_iou": 0.9278913469626451,
+    "archive_prediction_sha256": "7a13e295d6821eaeeaf19a6afb0e8ed0abe54365358c7492917305e127fb3c16",
+    "mask_replay_disagreeing_pixels": 0,
+    "source_hash_differences": []
+  },
+  {
+    "dataset": "TN3K",
+    "model": "Rolling-UNet-L",
+    "config_id": "ROLL_AUG",
+    "outer_fold": 2,
+    "training_seed_id": 0,
+    "best_epoch_zero_based": 309,
+    "checkpoint_sha256": "13e72662bf7a93e34ef65f69f525faae6436ef78e5b5181755ab58b81d75e98d",
+    "split_protocol_sha256": "5179cbf281da2fc9e8845da969aa2173535c3bd6caa801971d6d3fda38ea2955",
+    "case_id": "1654",
+    "image_iou": 0.9350098898002965,
+    "archive_prediction_sha256": "04ec3045b58f72f8c6256b0a0f1dd068efe35647633c0beecbc0bf8efdd136be",
+    "mask_replay_disagreeing_pixels": 0,
+    "source_hash_differences": [
+      "revision_nested/matrix.py",
+      "revision_nested/external_baselines.py"
+    ]
+  },
+  {
+    "dataset": "TN3K",
+    "model": "AT-UKANet",
+    "config_id": "S_STATIC",
+    "outer_fold": 2,
+    "training_seed_id": 0,
+    "best_epoch_zero_based": 299,
+    "checkpoint_sha256": "275751a58e2a5e14f83326a474a3865cc313e2ed77dce8a7ba30afca2671b243",
+    "split_protocol_sha256": "5179cbf281da2fc9e8845da969aa2173535c3bd6caa801971d6d3fda38ea2955",
+    "case_id": "1654",
+    "image_iou": 0.9336720293545911,
+    "archive_prediction_sha256": "0ac971b5fd1f5b1eae0579926cae8be09554d0481c9c36759832d478e9a79f40",
+    "mask_replay_disagreeing_pixels": 0,
+    "source_hash_differences": [
+      "revision_nested/matrix.py",
+      "revision_nested/external_baselines.py"
+    ]
+  },
+  {
+    "dataset": "BUS-BRA",
+    "model": "U-KAN",
+    "config_id": "UKAN_AUG",
+    "outer_fold": 3,
+    "training_seed_id": 1,
+    "best_epoch_zero_based": 261,
+    "checkpoint_sha256": "febdb8fb5425b24e6bc5e0c04cbdadf4f259f238853bbf172815fe1146fb99db",
+    "split_protocol_sha256": "b1bf3a356b4a7fc0428d0d82632b57a7415899f2468bcc530a0211db93e2f748",
+    "case_id": "bus_0864-r",
+    "image_iou": 0.9262640449489983,
+    "archive_prediction_sha256": "9f006f709a2641e2a8e72654c0536caa03c37dab95cd1681f754e9c35cf4719b",
+    "mask_replay_disagreeing_pixels": 0,
+    "source_hash_differences": []
+  },
+  {
+    "dataset": "BUS-BRA",
+    "model": "Rolling-UNet-L",
+    "config_id": "ROLL_AUG",
+    "outer_fold": 3,
+    "training_seed_id": 1,
+    "best_epoch_zero_based": 189,
+    "checkpoint_sha256": "a8ab4f4a2c1d5d71fbf5e4bfb3e1f4c56904d231bfd05ac36600635b3f22644c",
+    "split_protocol_sha256": "b1bf3a356b4a7fc0428d0d82632b57a7415899f2468bcc530a0211db93e2f748",
+    "case_id": "bus_0864-r",
+    "image_iou": 0.8981741573105215,
+    "archive_prediction_sha256": "c96918256c8518ab41d6c1731237b54a5b8b41a259e3f2c86bead45e95997cbe",
+    "mask_replay_disagreeing_pixels": 0,
+    "source_hash_differences": []
+  },
+  {
+    "dataset": "BUS-BRA",
+    "model": "AT-UKANet",
+    "config_id": "S_STATIC",
+    "outer_fold": 3,
+    "training_seed_id": 1,
+    "best_epoch_zero_based": 378,
+    "checkpoint_sha256": "5fa87c45712a7921367bd80e67d7d5833cdb05073d09f6687ee1e7dd6ea4ba78",
+    "split_protocol_sha256": "b1bf3a356b4a7fc0428d0d82632b57a7415899f2468bcc530a0211db93e2f748",
+    "case_id": "bus_0864-r",
+    "image_iou": 0.8852233677054829,
+    "archive_prediction_sha256": "50507428d6ca451e7d17ca563417de35979666462327f803981e5fe90a77b8cf",
+    "mask_replay_disagreeing_pixels": 0,
+    "source_hash_differences": []
+  }
+]

@@ -11,6 +11,7 @@ import random
 import sys
 import time
 from collections import defaultdict
+from dataclasses import replace
 from pathlib import Path
 
 import albumentations as A
@@ -303,6 +304,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--config-id', required=True)
     parser.add_argument('--fold', type=int, choices=range(5), required=True)
+    parser.add_argument('--run-seed-id', type=int, help='Training seed ID without changing the dataset splits.')
     parser.add_argument('--data-dir', required=True, type=Path)
     parser.add_argument('--protocol-dir', required=True, type=Path)
     parser.add_argument('--output-root', required=True, type=Path)
@@ -315,6 +317,10 @@ def main():
     args = parser.parse_args()
 
     spec = get_spec(args.config_id)
+    if args.run_seed_id is not None:
+        if args.run_seed_id < 0:
+            parser.error('--run-seed-id must be nonnegative')
+        spec = replace(spec, run_seed_id=args.run_seed_id)
     if not spec.ready:
         raise RuntimeError(f'{spec.config_id} is blocked: external adapter is not ready')
     protocol, roles = read_split(args.protocol_dir, args.fold)

@@ -1,33 +1,28 @@
-# AT-UKANet 公共数据复现包
 
-[Release与下载](https://github.com/zjj30/AT-UKANet/releases/tag/public-repro-fold0-20261130) · [六份fold0权重ZIP](https://github.com/zjj30/AT-UKANet/releases/download/public-repro-fold0-20261130/AT-UKANet_public6_fold0_weights_20261130.zip)
+# AT-UKANet 中文使用说明
 
-**不能凭这六个权重复现五折均值和标准差。**
+[English](README.md) · [下载权重](https://github.com/zjj30/AT-UKANet/releases/tag/public-repro-r3-20261206) · [公开结果与复现材料](reproducibility/README.md) · [数据准备](docs/DATA.md)
 
-本包按论文最终 `S_STATIC` 架构整理：编码器第2、3阶段及第一个解码块使用 ATConv，静态分支与带零初始化门的动态分支结合，PCSA 关闭。
+## 快速使用
 
-**本次只提供六个公共数据集固定 `fold0` 的原始最佳检查点，供使用和演示。这六个文件不能复现五折均值和标准差。** 每个数据集均固定选 fold0，没有按外层测试成绩挑选折。
-
-两种验证范围需要区分：
-
-- `records/` 包含六个公共数据集的140折历史记录、29,452条逐图结果，可以离线重新汇总既有五折指标。
-- `weights/` 仅含自己模型在六个公共数据集的 fold0，可重新推理这六个外测折；其余折和基线的权重没有在本次提供。
-
-先将权重附件解压到仓库根目录，再运行：
+1. 使用 Python 3.11，为当前设备安装 [PyTorch](https://pytorch.org/get-started/locally/)，然后运行 `python -m pip install -r requirements-inference.txt`。
+2. [下载当前权重 ZIP](https://github.com/zjj30/AT-UKANet/releases/download/public-repro-r3-20261206/AT-UKANet_public6_fold0_weights_20261206.zip)，解压到仓库根目录。权重路径为 `weights/<dataset>/fold0.pth`。
+3. 核对权重并生成分割掩膜。
 
 ```bash
 python verify_release.py --weights
-python recompute_results.py --output outputs/recomputed
 python predict.py --dataset busi --image /path/to/image.png --output outputs/prediction.png --device cpu
-python evaluate.py --dataset busi --data-root /path/to/input_root --output outputs/busi_fold0 --device cuda:0 --batch-size 8 --verify-input-hashes
 ```
 
-环境安装、训练、目录和指标说明见 [英文 README](README.md)、[数据说明](docs/DATA.md)、[已知差异](docs/KNOWN_DIFFERENCES.md)。输入保持原实验的 OpenCV BGR 通道顺序，线性缩放到256×256后除以255，不转换为RGB或加入ImageNet标准化。标注用最近邻缩放，并保留原 Dataset 的二值化规则。
+支持 BUSI、CVC-ClinicDB、GlaS、BUSI-WHU、BUS-BRA 和 TN3K。数据集参数依次为 `busi`、`cvc`、`glas`、`busi_whu`、`bus_bra`、`tn3k`。
 
-权重清单包含数据集、训练种子、原始检查点SHA256、所选epoch和对应fold0指标。最佳epoch由内层验证IoU决定。每个权重均保持原始文件字节，不通过重新保存或量化改变它。
+**六个权重均为对应数据集的固定外测 fold 0，供使用和演示。不能凭这六个权重复现五折均值和标准差。** BUS-BRA 已更新为三修的 seed 1、fold 0，其余五个数据集仍用 seed 0、fold 0。
 
-已知问题如实保留：四组旧 U-KAN 数值没有找到匹配来源；十一月补跑另列；Dice SD 与表注口径不一致；已找到的训练与profiling记录为RTX5090而稿中写RTX4090。这里不把未解决问题标成“全部验证通过”。
+## 核对结果
 
-不包含原始医学影像、参考掩膜、私有BUSI-HF的样本/划分/权重、服务器IP、SSH配置或内部通信。公共数据请从原提供者获取，并按清单核对本地版本；原始提供者版本与本地处理版不一定字节相同。
+```bash
+python evaluate.py --dataset bus_bra --data-root /path/to/datasets --output outputs/bus_bra_fold0 --device cuda:0 --verify-input-hashes
+python recompute_results.py --output outputs/recomputed
+```
 
-现有GitHub仓库未指定全项目许可证。本次按作者“沿用已有许可证（若有）”的要求保留该状态，不代为新增授权。U-KAN、efficient-kan及Rolling-Unet的相关MIT声明已保留，详见LICENSE_STATUS.txt和THIRD_PARTY_NOTICES.md。
+第一条命令按[数据准备说明](docs/DATA.md)评估已发布权重对应的单折，第二条命令用 NumPy 从归档记录汇总公开数据集五折结果。论文三修涉及的公开结果、实验日志、哈希和图件检查点索引集中在 [reproducibility/](reproducibility/README.md)。旧 seed 0 权重及原始数据快照见[旧版 Release](https://github.com/zjj30/AT-UKANet/releases/tag/public-repro-fold0-20261130)。

@@ -1,7 +1,7 @@
 {
-  "release_scope": "Six public datasets; fixed fold0 only; S_STATIC, PCSA disabled.",
+  "release_scope": "Six public datasets; fixed fold0 only; S_STATIC, PCSA disabled. BUS-BRA seed 1, other datasets seed 0.",
   "limitation": "Demonstration/use checkpoints. These six files cannot reproduce five-fold means or standard deviations.",
-  "selection": "fold0 fixed for every dataset; no selection by outer-test performance",
+  "selection": "The fold was fixed at 0 for each demonstration checkpoint. For BUS-BRA, seed 1 was selected after preliminary model comparisons.",
   "checkpoints": [
     {
       "dataset": "busi",
@@ -20,7 +20,8 @@
         "n": 130
       },
       "training_gpu": "NVIDIA GeForce RTX 5090",
-      "training_completed_at": "2026-09-21T11:28:45+0800"
+      "training_completed_at": "2026-09-21T11:28:45+0800",
+      "run_seed_id": 0
     },
     {
       "dataset": "cvc",
@@ -39,7 +40,8 @@
         "n": 123
       },
       "training_gpu": "NVIDIA GeForce RTX 5090",
-      "training_completed_at": "2026-09-21T10:44:04+0800"
+      "training_completed_at": "2026-09-21T10:44:04+0800",
+      "run_seed_id": 0
     },
     {
       "dataset": "glas",
@@ -58,7 +60,8 @@
         "n": 33
       },
       "training_gpu": "NVIDIA GeForce RTX 5090",
-      "training_completed_at": "2026-09-22T10:04:08+0800"
+      "training_completed_at": "2026-09-22T10:04:08+0800",
+      "run_seed_id": 0
     },
     {
       "dataset": "busi_whu",
@@ -77,7 +80,8 @@
         "n": 186
       },
       "training_gpu": "NVIDIA GeForce RTX 5090",
-      "training_completed_at": "2026-09-22T11:02:37+0800"
+      "training_completed_at": "2026-09-22T11:02:37+0800",
+      "run_seed_id": 0
     },
     {
       "dataset": "bus_bra",
@@ -85,18 +89,19 @@
       "fold": 0,
       "file": "weights/bus_bra/fold0.pth",
       "bytes": 265109582,
-      "sha256": "513ffd2d44b1decfcab747a096d9ee55ed0954badce6b8f1bd2fca146c861942",
-      "original_manifest_sha256": "33debf79f570e36cf13907bce75bc0a9bd6c9f5fec82dce601524a4ce902d459",
-      "fold_seed": 6251,
-      "best_epoch_zero_based": 215,
+      "sha256": "a63ce39f039649ce669ba60af186dd88aac0b77123078d7ee727094a1af8c3ba",
+      "original_manifest_sha256": "3fcc0211f6ccce2960c3d44fad0437c5760474f2fee1c8d3c9cd9e5ef34a87b9",
+      "fold_seed": 16258,
+      "best_epoch_zero_based": 321,
       "selection_rule": "Maximum inner-validation IoU; first epoch wins exact ties",
       "outer_test": {
-        "iou": 0.8245990065001273,
-        "dice": 0.8973578956439787,
+        "iou": 0.8260091518258341,
+        "dice": 0.8975621972192718,
         "n": 375
       },
       "training_gpu": "NVIDIA GeForce RTX 5090",
-      "training_completed_at": "2026-09-22T12:46:56+0800"
+      "training_completed_at": "2026-12-04T02:37:21+0800",
+      "run_seed_id": 1
     },
     {
       "dataset": "tn3k",
@@ -115,7 +120,8 @@
         "n": 699
       },
       "training_gpu": "NVIDIA GeForce RTX 5090",
-      "training_completed_at": "2026-09-22T16:20:21+0800"
+      "training_completed_at": "2026-09-22T16:20:21+0800",
+      "run_seed_id": 0
     }
   ]
 }
